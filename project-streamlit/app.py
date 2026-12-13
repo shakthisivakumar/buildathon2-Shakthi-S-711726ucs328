@@ -8,52 +8,41 @@ Run (terminal inside the project-streamlit folder):
 This boilerplate already works: you type something, click Add, and it shows a list.
 Keep the 7-part structure, and replace the example parts with YOUR idea.
 """
+
 import streamlit as st
 
-# ---------- 1. Page setup ----------
-# TODO: your app's name and an emoji
-st.set_page_config(page_title="My Project", page_icon="🚀")
+st.title("Student Marks Calculator")
 
+name = st.text_input("Enter Student Name")
 
-# ---------- 2. Memory (session_state) ----------
-# Everything your app must REMEMBER between clicks goes here.
-# (Remember: every click reruns this whole file from the top.)
-# TODO: add what your app needs, e.g. st.session_state.score = 0
-if "entries" not in st.session_state:
-    st.session_state.entries = []
+st.subheader("Enter Subject Marks")
 
+m1 = st.number_input("Python", min_value=0, max_value=100)
+m2 = st.number_input("English", min_value=0, max_value=100)
+m3 = st.number_input("Maths", min_value=0, max_value=100)
+m4 = st.number_input("Physics", min_value=0, max_value=100)
+m5 = st.number_input("Chemistry", min_value=0, max_value=100)
 
-# ---------- 3. Sidebar (optional) ----------
-with st.sidebar:
-    st.header("About")
-    st.write("TODO: one line about your app, and your name")
+if st.button("Calculate"):
+    total = m1 + m2 + m3 + m4 + m5
+    average = total / 5
 
+    st.write("Student Name:", name)
+    st.write("Total Marks:", total)
+    st.write("Average:", average)
 
-# ---------- 4. Title ----------
-st.title("🚀 My Project")
-st.caption("TODO: say in one sentence what your app does")
-
-
-# ---------- 5. Inputs ----------
-# TODO: replace with your inputs (text_input, number_input, selectbox, slider...)
-text = st.text_input("Type something")
-
-
-# ---------- 6. Action + logic ----------
-# TODO: replace with what should happen when the user clicks
-if st.button("Add"):
-    if text:
-        st.session_state.entries.append(text)
-        st.success(f"Added: {text}")
+    if min(m1, m2, m3, m4, m5) < 40:
+        st.error("Result: Fail")
     else:
-        st.warning("Please type something first.")
+        st.success("Result: Pass")
 
-
-# ---------- 7. Output ----------
-# TODO: show your results: st.write, st.metric, st.table, st.bar_chart...
-st.subheader("Your items")
-if st.session_state.entries:
-    for number, item in enumerate(st.session_state.entries, start=1):
-        st.write(f"{number}. {item}")
-else:
-    st.info("Nothing yet. Add something above!")
+    if min(m1, m2, m3, m4, m5) < 40:
+        st.write("Grade: F")
+    elif average >= 90:
+        st.write("Grade: A")
+    elif average >= 75:
+        st.write("Grade: B")
+    elif average >= 60:
+        st.write("Grade: C")
+    else:
+        st.write("Grade: D")
